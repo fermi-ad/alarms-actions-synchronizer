@@ -16,7 +16,6 @@ name = "alarms-actions-synchronizer"
 version = "0.3.1"
 dependencies = [
  "chrono",
- "prost",
  "rust-env-var-lib",
  "rust-grpc-lib",
  "rust-pubsub-lib",
@@ -27,7 +26,6 @@ dependencies = [
  "tokio-util",
  "tonic",
  "tonic-health",
- "tonic-prost",
  "tracing",
  "tracing-subscriber",
  "tracing-test",

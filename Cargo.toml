@@ -5,7 +5,6 @@ edition = "2024"
 
 [dependencies]
 chrono = "0.4"
-prost = "0.14"
 rust-env-var-lib = { git = "https://github.com/fermi-ad/rust-env-var-lib", tag = "v1.2.0" }
 rust-grpc-lib = { git = "https://github.com/fermi-ad/rust-grpc-lib", tag = "v8.0.0" }
 rust-pubsub-lib = { git = "https://github.com/fermi-ad/rust-pubsub-lib", tag = "v10.0.0", features = ["kafka"] }
@@ -16,7 +15,6 @@ tokio-stream = "0.1"
 tokio-util = "0.7"
 tonic = "0.14"
 tonic-health = "0.14"
-tonic-prost = "0.14"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
