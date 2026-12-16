@@ -2,9 +2,7 @@
 //!
 //! Handles how updates from Phoebus are communicated to the Controls alarms server.
 
-use rust_grpc_lib::auth::{ClientJwtInterceptor, ForwardedToken};
-use tonic::service::interceptor::InterceptedService;
-use tonic::transport::Channel;
+use rust_grpc_lib::auth::{AuthenticatedClient, ForwardedToken};
 use tracing::{error, info};
 
 use crate::models::OutboundSyncResult;
@@ -87,7 +85,7 @@ impl ControlsClient {
         AlarmCommandsClient<ClientInner>: CommandRequest<Request>,
     {
         // TODO Swap out the ForwardedToken with a service token provider when the deployment has been configured with one.
-        let mut client = match AlarmCommandsClient::from_endpoint_with_provider(
+        let mut client = match AlarmCommandsClient::authenticated(
             &self.grpc_alarms_svc_host,
             ForwardedToken::new(""),
         ) {
@@ -115,7 +113,7 @@ impl ControlsClient {
     }
 }
 
-type ClientInner = InterceptedService<Channel, ClientJwtInterceptor<ForwardedToken>>;
+type ClientInner = AuthenticatedClient<ForwardedToken>;
 
 /// Sends a single gRPC request using the provided client and returns `true` if it succeeded.
 async fn run_operation<Request>(
