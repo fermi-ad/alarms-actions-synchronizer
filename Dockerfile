@@ -1,4 +1,4 @@
-FROM adregistry.fnal.gov/dev-containers/redhat-ubi9-minimal@sha256:ec08129f809d3a00e60e040fef825da752872b561e3a20250f3232209907e130
+FROM adregistry.fnal.gov/dev-containers/redhat-ubi9-minimal
 
 RUN useradd -u 10001 -r -M -s /sbin/nologin appuser
 

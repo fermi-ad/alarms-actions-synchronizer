@@ -13,10 +13,9 @@ dependencies = [
 
 [[package]]
 name = "alarms-actions-synchronizer"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "chrono",
- "prost",
  "rust-env-var-lib",
  "rust-grpc-lib",
  "rust-pubsub-lib",
@@ -27,7 +26,6 @@ dependencies = [
  "tokio-util",
  "tonic",
  "tonic-health",
- "tonic-prost",
  "tracing",
  "tracing-subscriber",
  "tracing-test",
@@ -353,8 +351,8 @@ dependencies = [
 
 [[package]]
 name = "grpc-macro"
-version = "0.2.0"
-source = "git+https://github.com/fermi-ad/rust-grpc-lib?tag=v4.0.0#106354aec40374bced98eee0cd15f8f0d89a5b0c"
+version = "0.3.0"
+source = "git+https://github.com/fermi-ad/rust-grpc-lib?tag=v8.0.0#0e77fc6f8a6bede4f64c584f3b70363c930d9687"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1078,15 +1076,20 @@ dependencies = [
 
 [[package]]
 name = "rust-grpc-lib"
-version = "4.0.0"
-source = "git+https://github.com/fermi-ad/rust-grpc-lib?tag=v4.0.0#106354aec40374bced98eee0cd15f8f0d89a5b0c"
+version = "8.0.0"
+source = "git+https://github.com/fermi-ad/rust-grpc-lib?tag=v8.0.0#0e77fc6f8a6bede4f64c584f3b70363c930d9687"
 dependencies = [
  "grpc-macro",
+ "prost",
  "protoc-bin-vendored",
+ "regex",
  "rust-auth-lib",
  "rust-env-var-lib",
+ "tokio",
  "tonic",
+ "tonic-prost",
  "tonic-prost-build",
+ "tracing",
 ]
 
 [[package]]

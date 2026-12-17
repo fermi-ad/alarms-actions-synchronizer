@@ -76,6 +76,8 @@ This binary runs three long-lived concurrent components:
 - [`phoebus::SyncImpl`](src/phoebus/mod.rs) hydrates from Phoebus Kafka at startup, then watches Phoebus Kafka and mirrors supported user actions into the Controls alarms gRPC service.
 - A gRPC health server (via `tonic-health`) listens on `HEALTH_ADDR` and reports serving status for use by liveness probes. It transitions to `NotServing` on graceful shutdown.
 
+Outbound Controls alarm commands currently use a public gRPC client and send no authorization token. The target service must permit unauthenticated calls; switch to an authenticated client with a service token provider when service tokens are deployed.
+
 ### System role in the larger alarms landscape
 
 The Controls alarm service acts as a hybrid UI/backend over two alarm worlds:
