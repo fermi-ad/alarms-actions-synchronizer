@@ -9,7 +9,13 @@ use tokio::sync::{mpsc, oneshot};
 use tokio_stream::wrappers::TcpListenerStream;
 use tonic::{Request, Response, Status, transport::Server};
 
-type RecordedCall = (String, String, Vec<String>, String, Option<Timestamp>);
+type RecordedCall = (
+    String,
+    Option<String>,
+    Vec<String>,
+    String,
+    Option<Timestamp>,
+);
 
 struct TestAlarmCommands {
     calls: mpsc::UnboundedSender<RecordedCall>,
@@ -29,9 +35,7 @@ impl TestAlarmCommands {
         let authorization = request
             .metadata()
             .get("authorization")
-            .and_then(|value| value.to_str().ok())
-            .unwrap_or_default()
-            .to_owned();
+            .map(|value| value.to_str().unwrap().to_owned());
         self.calls
             .send((command.to_owned(), authorization, devices, user, wake))
             .unwrap();
@@ -130,7 +134,7 @@ async fn start_test_server(
 }
 
 #[tokio::test]
-async fn sends_all_commands_with_the_expected_payload_and_authorization() {
+async fn sends_all_commands_with_the_expected_payload_and_no_authorization() {
     let (client, mut calls, shutdown, server) = start_test_server(false).await;
     let wake = Timestamp {
         seconds: 1234,
@@ -164,7 +168,7 @@ async fn sends_all_commands_with_the_expected_payload_and_authorization() {
             calls.recv().await.unwrap(),
             (
                 command.to_owned(),
-                "Bearer ".to_owned(),
+                None,
                 vec!["device#Epics".to_owned()],
                 "user".to_owned(),
                 expected_wake
